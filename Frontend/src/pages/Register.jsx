@@ -24,7 +24,7 @@ const Register = () => {
 
     axios
       .post(
-        "https://convoai-1.onrender.com/api/auth/register",
+        "https://convoai-bm0z.onrender.com/api/auth/register",
         {
           email: form.email,
           fullname: {

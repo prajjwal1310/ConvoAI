@@ -41,7 +41,7 @@ const Home = () => {
     if (!title) return;
 
     const response = await axios.post(
-      "https://convoai-1.onrender.com/api/chat",
+      "https://convoai-bm0z.onrender.com/api/chat",
       {
         title,
       },
@@ -58,12 +58,12 @@ const Home = () => {
     if (!Cookies.get("token")) {
     } else {
       axios
-        .get("https://convoai-1.onrender.com/api/chat", { withCredentials: true })
+        .get("https://convoai-bm0z.onrender.com/api/chat", { withCredentials: true })
         .then((response) => {
           dispatch(setChats(response.data.chats.reverse()));
         });
 
-      const tempSocket = io("https://convoai-1.onrender.com", {
+      const tempSocket = io("https://convoai-bm0z.onrender.com", {
         withCredentials: true,
       });
 
@@ -107,7 +107,7 @@ const Home = () => {
 
   const getMessages = async (chatId) => {
     const response = await axios.get(
-      `https://convoai-1.onrender.com/api/chat/messages/${chatId}`,
+      `https://convoai-bm0z.onrender.com/api/chat/messages/${chatId}`,
       { withCredentials: true }
     );
 
@@ -121,7 +121,7 @@ const Home = () => {
 
   const handleDelete = async() => {
     await axios.get(
-      `https://convoai-1.onrender.com/api/auth/delete`,
+      `https://convoai-bm0z.onrender.com/api/auth/delete`,
       { withCredentials: true }
     );
     navigate("/register");
@@ -129,7 +129,7 @@ const Home = () => {
 
   const handleLogout = async() => {
     await axios.get(
-      `https://convoai-1.onrender.com/api/auth/logout`,
+      `https://convoai-bm0z.onrender.com/api/auth/logout`,
       { withCredentials: true }
     );
     navigate("/login");

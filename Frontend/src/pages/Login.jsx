@@ -17,7 +17,7 @@ const Login = () => {
         e.preventDefault();
         setSubmitting(true);
 
-        axios.post("https://convoai-1.onrender.com/api/auth/login", {
+        axios.post("https://convoai-bm0z.onrender.com/api/auth/login", {
             email: form.email,
             password: form.password
         },
